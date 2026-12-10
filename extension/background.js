@@ -1,12 +1,21 @@
-// Background script (shared by Safari and Orion): asks the native side for a
-// memory snapshot, keeps a short history (one sample per minute, last 2 hours)
-// and shows the browser's current total on the toolbar badge.
+// Background script, shared by Safari, Orion, Chrome and Firefox. It asks the
+// native side for a memory snapshot, keeps a short history (one sample per
+// minute, last 2 hours) and shows the load on the toolbar: the browser's total
+// on the badge, and 1/2/3 lit bars in the icon.
+//
+// When it samples, in every browser:
+//   - when the browser starts or the extension is turned on (plus a few
+//     follow-up samples while the toolbar settles),
+//   - a few times over the next half minute after a tab opens, and shortly
+//     after a page finishes loading or a tab closes,
+//   - when the browser window comes back into focus,
+//   - every minute (alarm), and every 2 s while the popup is open.
 
 const api = globalThis.browser ?? globalThis.chrome;
-const action = api.action ?? api.browserAction;   // MV3 (Safari) / MV2 (Orion)
+const action = api.action ?? api.browserAction;   // MV3 / MV2 (Orion)
 
-// Orion looks this name up in ~/Library/Application Support/Orion/NativeMessagingHosts/.
-// Safari ignores it and talks to the extension's containing app instead.
+// Orion, Chrome and Firefox look this name up in their NativeMessagingHosts
+// folders. Safari ignores it and talks to the extension's containing app instead.
 const NATIVE_HOST = "local.browsermemory.host";
 
 const HISTORY_KEY = "history";
@@ -40,16 +49,16 @@ function loadLevel(snap) {
     return share > 0.5 ? "high" : share > 0.3 ? "mid" : "low";
 }
 
-// Safari draws toolbar icons in monochrome (and ignores badge colours), so it
-// gets a glyph whose solid bars show the level instead of colour. Orion is also
-// WebKit-based and gets the same treatment; like the popup, anything that is not
-// Firefox or Chromium is taken to be WebKit.
-const UA = globalThis.navigator?.userAgent ?? "";
-const IS_WEBKIT = globalThis.location?.protocol === "safari-web-extension:"
-    || !/Firefox\/|Chrome\//.test(UA);
+// Safari draws toolbar icons in monochrome and ignores badge colours, so it gets
+// a glyph whose solid bars show the level. Orion, Chrome and Firefox show colour:
+// they get the coloured bars and a badge in the level's colour.
+const IS_SAFARI = globalThis.location?.protocol === "safari-web-extension:";
+// WebKit browsers (Safari, Orion) hide or clear the global badge at times; see
+// applyBadge. Like the popup, anything that is not Firefox or Chromium is WebKit.
+const IS_WEBKIT = IS_SAFARI || !/Firefox\/|Chrome\//.test(globalThis.navigator?.userAgent ?? "");
 
 function iconPaths(level) {
-    const base = IS_WEBKIT ? "toolbar-safari" : "toolbar";
+    const base = IS_SAFARI ? "toolbar-safari" : "toolbar";
     const name = level ? `${base}-${level}` : base;
     return { 16: `images/${name}-16.png`, 32: `images/${name}-32.png` };
 }
@@ -57,10 +66,10 @@ function iconPaths(level) {
 let shownIcon;   // avoid resetting the same icon every minute
 let shownBadge = "";
 
-// Set the badge globally and on every open tab. Safari does not always show a
-// global badge (after a restart it stays hidden until the button is clicked),
-// but it does show a tab's own badge. Listing tabs needs no "tabs" permission
-// because only their ids are used.
+// Set the badge globally and, in WebKit browsers, on every open tab too: Safari
+// does not always show a global badge (after a restart it stays hidden until the
+// button is clicked), but it does show a tab's own badge. Listing tabs needs no
+// "tabs" permission because only their ids are used.
 async function applyBadge(text) {
     try { await action.setBadgeText({ text }); } catch (_) { /* cosmetic */ }
     if (!IS_WEBKIT || !api.tabs?.query) return;
@@ -70,9 +79,10 @@ async function applyBadge(text) {
         action.setBadgeText({ text, tabId: tab.id }).catch(() => {})));
 }
 
-// Safari also clears badges when the window, tab or page changes (the icon
-// survives). Put the last text back then.
+// WebKit also clears badges when the window, tab or page changes (the icon
+// survives). Put the last text back then. Chrome and Firefox keep their badge.
 async function restoreBadge() {
+    if (!IS_WEBKIT) return;
     // Nothing remembered (the background script was unloaded and restarted):
     // take a fresh sample, which sets the badge.
     if (!shownBadge) { sampleSoon(500); return; }
@@ -136,6 +146,7 @@ api.alarms.onAlarm.addListener((alarm) => { if (alarm.name === ALARM) sample().c
 // A new tab (e.g. a link opened in the background) loads without being viewed,
 // and Safari may not report its loading progress. Follow its memory as it grows
 // with a few samples over the next half minute; a newer tab restarts the series.
+// (Under 30 s, so Chrome's service worker and Firefox's event page stay up for it.)
 const NEW_TAB_SAMPLES_MS = [2000, 6000, 12000, 25000];
 let newTabTimers = [];
 function sampleSeries() {
@@ -158,11 +169,26 @@ api.windows?.onFocusChanged?.addListener((windowId) => {
     sampleSoon(500);
 });
 
-// On load: sample now, then a few more times in case Safari's toolbar was not
-// ready to show the first badge.
-ensureAlarm();
-sampleSoon(0);
-sampleSeries();
+// On load. Chrome's service worker and Firefox's event page are stopped when
+// idle and reloaded for each event (the minute alarm included), so only sample
+// here on a real start: the browser just started, or the extension was turned
+// on or updated. Session storage is cleared exactly then. Where it is missing
+// (Orion's background page stays loaded anyway), every load counts as a start.
+async function onLoad() {
+    ensureAlarm();
+    const session = api.storage.session;
+    if (session) {
+        try {
+            if ((await session.get("started")).started) return;
+            await session.set({ started: true });
+        } catch (_) { /* treat as a start */ }
+    }
+    // Sample now, then a few more times in case the toolbar was not ready to
+    // show the first badge (Safari).
+    sampleSoon(0);
+    sampleSeries();
+}
+onLoad();
 
 api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     let work;
