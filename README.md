@@ -143,3 +143,7 @@ Sign it with an Apple Development certificate. You can get one for free with an 
 
 - None of the browsers lets an extension see which tab runs in which process, so the breakdown is per process, not per tab.
 - The tab count in the popup covers all windows.
+
+## License
+
+[MIT](LICENSE)
