@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Browser Memory",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Shows how much memory Chrome and its renderer processes are using.",
     "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxlJFMiU3BbsEGPh3mpr32rDY5d7MsPlK1c+VpwAQOAKqFHSTzj3WSON6dlrzV+AEa7LqWSA9XoFQf/W/c8jvf7Th7JNE3hfHpCr4t5V9ZSJbbpL6noOFCPw/NBtg1hL6xaQ2Egvzym8A4AnaVZs9xIFOJUyd3os+APEEsZvljqWB8U73GtaoA6tuY1zXsKolkXjgJ+wywToCNXGPByCbajS96kxcTe8x2r1FuF/6S9U0rbArGb/lW1sbpsZdMKEuv9iXXoNttH7BsBHugvNAmuV/LDAOf1lBrYb6LNEhfNf+Slw++NzJoTUH3u9crqsr7IXck58pCZ9s31fzUyIL6QIDAQAB",
     "icons": {
