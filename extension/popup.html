@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Browser Memory</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main>
+        <header>
+            <div class="label" id="label">Browser is using</div>
+            <div class="total"><span id="total">—</span></div>
+            <div class="meta" id="meta">Measuring…</div>
+        </header>
+
+        <section class="card">
+            <div class="row between">
+                <span class="section-title">Mac memory</span>
+                <span class="muted" id="sys-text"></span>
+            </div>
+            <div class="stack" aria-hidden="true">
+                <div class="seg safari" id="seg-safari"></div>
+                <div class="seg other" id="seg-other"></div>
+            </div>
+            <div class="legend">
+                <span><i class="dot safari"></i><span id="legend-browser">Browser</span></span>
+                <span><i class="dot other"></i>Other apps &amp; system</span>
+                <span><i class="dot free"></i>Free</span>
+            </div>
+        </section>
+
+        <section class="card" id="trend-card" hidden>
+            <div class="row between">
+                <span class="section-title">Last 2 hours</span>
+                <span class="muted" id="trend-range"></span>
+            </div>
+            <svg id="trend" viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Browser memory trend"></svg>
+        </section>
+
+        <section class="card">
+            <div class="row between">
+                <span class="section-title">Processes</span>
+                <span class="muted" id="proc-count"></span>
+            </div>
+            <ol id="processes"></ol>
+        </section>
+
+        <div class="notice" id="notice" hidden></div>
+    </main>
+    <script src="popup.js"></script>
+</body>
+</html>

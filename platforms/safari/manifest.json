@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Browser Memory",
+    "version": "1.0.0",
+    "description": "Shows how much memory Safari and its web content processes are using.",
+    "icons": {
+        "48": "images/icon-48.png",
+        "96": "images/icon-96.png",
+        "128": "images/icon-128.png",
+        "256": "images/icon-256.png",
+        "512": "images/icon-512.png"
+    },
+    "action": {
+        "default_title": "Browser Memory",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "images/toolbar-16.png",
+            "32": "images/toolbar-32.png"
+        }
+    },
+    "background": {
+        "scripts": ["background.js"],
+        "type": "module"
+    },
+    "permissions": ["nativeMessaging", "alarms", "storage"]
+}

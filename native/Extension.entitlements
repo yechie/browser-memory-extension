@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Safari extensions must be sandboxed. -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <!--
+        The default sandbox blocks listing other processes and reading their
+        memory usage. This temporary exception allows just that (read-only
+        process info). Fine for personal / Developer ID builds; the Mac App
+        Store would reject it.
+    -->
+    <key>com.apple.security.temporary-exception.sbpl</key>
+    <array>
+        <string>(allow process-info*)</string>
+    </array>
+</dict>
+</plist>

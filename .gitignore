@@ -1,0 +1,9 @@
+# Build output (recreate with ./scripts/build.sh; signed Firefox builds with ./scripts/sign-firefox.sh)
+dist/
+build/
+
+# Credentials never belong here (sign-firefox.sh reads ~/.config/browser-memory/amo.env)
+*.env
+*.pem
+
+.DS_Store

@@ -1,0 +1,36 @@
+{
+    "manifest_version": 2,
+    "name": "Browser Memory",
+    "version": "1.0.0",
+    "description": "Shows how much memory Orion and its web content processes are using.",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxlJFMiU3BbsEGPh3mpr32rDY5d7MsPlK1c+VpwAQOAKqFHSTzj3WSON6dlrzV+AEa7LqWSA9XoFQf/W/c8jvf7Th7JNE3hfHpCr4t5V9ZSJbbpL6noOFCPw/NBtg1hL6xaQ2Egvzym8A4AnaVZs9xIFOJUyd3os+APEEsZvljqWB8U73GtaoA6tuY1zXsKolkXjgJ+wywToCNXGPByCbajS96kxcTe8x2r1FuF/6S9U0rbArGb/lW1sbpsZdMKEuv9iXXoNttH7BsBHugvNAmuV/LDAOf1lBrYb6LNEhfNf+Slw++NzJoTUH3u9crqsr7IXck58pCZ9s31fzUyIL6QIDAQAB",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "browser-memory-a332e6a8@local"
+        }
+    },
+    "icons": {
+        "48": "images/icon-48.png",
+        "96": "images/icon-96.png",
+        "128": "images/icon-128.png"
+    },
+    "browser_action": {
+        "default_title": "Browser Memory",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "images/toolbar-16.png",
+            "32": "images/toolbar-32.png"
+        }
+    },
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": false
+    },
+    "permissions": [
+        "nativeMessaging",
+        "alarms",
+        "storage"
+    ]
+}
