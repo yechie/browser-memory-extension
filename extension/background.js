@@ -41,11 +41,15 @@ function loadLevel(snap) {
 }
 
 // Safari draws toolbar icons in monochrome (and ignores badge colours), so it
-// gets a glyph whose solid bars show the level instead of colour.
-const IS_SAFARI = globalThis.location?.protocol === "safari-web-extension:";
+// gets a glyph whose solid bars show the level instead of colour. Orion is also
+// WebKit-based and gets the same treatment; like the popup, anything that is not
+// Firefox or Chromium is taken to be WebKit.
+const UA = globalThis.navigator?.userAgent ?? "";
+const IS_WEBKIT = globalThis.location?.protocol === "safari-web-extension:"
+    || !/Firefox\/|Chrome\//.test(UA);
 
 function iconPaths(level) {
-    const base = IS_SAFARI ? "toolbar-safari" : "toolbar";
+    const base = IS_WEBKIT ? "toolbar-safari" : "toolbar";
     const name = level ? `${base}-${level}` : base;
     return { 16: `images/${name}-16.png`, 32: `images/${name}-32.png` };
 }
@@ -59,7 +63,7 @@ let shownBadge = "";
 // because only their ids are used.
 async function applyBadge(text) {
     try { await action.setBadgeText({ text }); } catch (_) { /* cosmetic */ }
-    if (!IS_SAFARI || !api.tabs?.query) return;
+    if (!IS_WEBKIT || !api.tabs?.query) return;
     let tabs = [];
     try { tabs = await api.tabs.query({}); } catch (_) { return; }
     await Promise.all(tabs.map((tab) =>

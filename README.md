@@ -4,7 +4,7 @@ A toolbar extension that shows how much memory your browser is using:
 
 <img src="docs/popup.png" width="340" alt="The Browser Memory popup in Safari: 3.84 GB in use, a bar comparing Safari with the Mac's 8 GB of memory, a trend line, and a list of Safari's processes with their memory use">
 
-- **Badge** on the toolbar button with the current total (e.g. `4.2G`), green/amber/red by share of your Mac's RAM. The icon's bars light up to match: one green bar under 30%, two amber bars up to 50%, all three red above that. Safari always draws the badge red and the icon in monochrome, so there the level is shown by how many bars are solid. Updated every minute.
+- **Badge** on the toolbar button with the current total (e.g. `4.2G`), green/amber/red by share of your Mac's RAM. The icon's bars light up to match: one green bar under 30%, two amber bars up to 50%, all three red above that. Safari draws the badge red and the icon in monochrome, so in Safari and Orion (also WebKit) the level is shown by how many bars are solid. Updated every minute.
 - **Popup** with the browser total, how it compares to your Mac's used and free memory, a 2-hour trend line, and a per-process breakdown (the browser itself, each Web Content process, GPU, Networking and helpers). Refreshes every 2 s while open.
 
 The numbers are each process's *physical footprint*, the same number as Activity Monitor's Memory column.
