@@ -32,7 +32,7 @@ TARGET="$(uname -m)-apple-macos$MIN_OS"
 BUILD="$HOME/Library/Caches/browser-memory-build"
 mkdir -p "$BUILD"
 
-[[ -f "$ROOT/extension/images/icon-128.png" ]] || python3 "$ROOT/scripts/make-icons.py" "$ROOT/extension/images"
+[[ -f "$ROOT/extension/images/toolbar-high-32.png" ]] || python3 "$ROOT/scripts/make-icons.py" "$ROOT/extension/images"
 
 # ─────────────────────────────── Safari ───────────────────────────────
 build_safari() {

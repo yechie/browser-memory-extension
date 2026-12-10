@@ -14,8 +14,8 @@
         "default_title": "Browser Memory",
         "default_popup": "popup.html",
         "default_icon": {
-            "16": "images/toolbar-16.png",
-            "32": "images/toolbar-32.png"
+            "16": "images/toolbar-safari-16.png",
+            "32": "images/toolbar-safari-32.png"
         }
     },
     "background": {
